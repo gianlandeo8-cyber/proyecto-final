@@ -62,7 +62,7 @@ export default function login() {
 
                 {/* Olvidar Password */}
                 <View style={styles.olvidarContainer}>
-                    <TouchableOpacity onPress={() => {}}>
+                    <TouchableOpacity onPress={() => router.push("/Olvidar")}>
                         <Text style={styles.olvidar}>Olvidste tu Contraseña</Text>
                     </TouchableOpacity>
                 </View>

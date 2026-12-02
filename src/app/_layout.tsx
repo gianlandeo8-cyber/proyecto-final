@@ -17,6 +17,11 @@ export default function RootLayout() {
         name='Registrar'
         options={{ headerShown: false }}
       />
+
+      <Stack.Screen
+        name='Olvidar'
+        options={{ headerShown: false }}
+      />
       
       <Stack.Screen
         name='drawer'
