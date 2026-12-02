@@ -1,24 +1,10 @@
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { auth } from "../firebase/firebase";
 
 // Import the functions you need from the SDKs you need
 import { router } from 'expo-router';
-import { initializeApp } from "firebase/app";
-
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyATNzAdh4Barx42MMPOkuwof-i1aFmRc7c",
-  authDomain: "://firebaseapp.com",
-  projectId: "rapipollo-212fe",
-  storageBucket: "rapipollo-212fe.firebasestorage.app",
-  messagingSenderId: "571854609274",
-  appId: "1:571854609274:web:6ee1e995b299f6b6cf14c3",
-  measurementId: "G-5C21CL55TN"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 
 export default function login() {
     const [email, setEmail] = useState<string>("");
@@ -92,9 +78,9 @@ export default function login() {
 
                 {/* SignUp */}
                 <View style={styles.signupGroup}>
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => router.push("/Registrar")}>
                         <Text style={styles.signup}>
-                            SignUp
+                            Registrarte
                         </Text>
                     </TouchableOpacity>
                 </View>
