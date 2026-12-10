@@ -30,6 +30,8 @@ export default function Layout() {
       <Drawer.Screen name="splash" options={{ headerShown: false, drawerItemStyle: { display: 'none' } }} />
       <Drawer.Screen name="inicio" options={{ drawerLabel: 'Inicio', title: 'Inicio' }} />
       <Drawer.Screen name="crud" options={{ drawerLabel: 'Carta', title: 'Rapipollo' }} />
+      <Drawer.Screen name="nosotros" options={{ drawerLabel: 'Nosotros', title: 'Nosotros' }} />
+      <Drawer.Screen name="contactos" options={{ drawerLabel: 'Contactos', title: 'Contactos' }} />
     </Drawer>
   );
 }
