@@ -36,10 +36,10 @@ export default function Crud() {
     };
 
     const Create = async () => {
-        // Obtiene el usuario que inici贸 sesi贸n
+        // Obtiene el usuario que inicia sesion
         const user = auth.currentUser;
         if (!user) {
-            alert("Debes iniciar sesi贸n para hacer un pedido.");
+            alert("Debes iniciar sesion para hacer un pedido.");
             return;
         }
         if (!plato.trim() || !cantidad.trim() || !direccion.trim()) {
@@ -53,13 +53,13 @@ export default function Crud() {
                 Cantidad: cantidad.trim(),
                 Direccion: direccion.trim()
             };
-            // Guarda el pedido usando el ID 煤nico del usuario autenticado
+            // Guarda el pedido usando el ID inico del usuario autenticado
             await setDoc(doc(db, "pedidos", user.uid), nuevoPedido);
             setPedidoInfo(nuevoPedido);
             setPlato("");
             setCantidad("");
             setDireccion("");
-            alert("隆Pedido registrado con 茅xito!");
+            alert("Pedido registrado con exito!");
         } catch (error: any) {
             console.log("Error al registrar pedido", error);
         }
@@ -68,7 +68,7 @@ export default function Crud() {
     const Read = async () => {
         const user = auth.currentUser;
         if (!user) {
-            alert("Debes iniciar sesi贸n para consultar tu pedido.");
+            alert("Debes iniciar sesión para consultar tu pedido.");
             return;
         }
         try {
@@ -83,7 +83,7 @@ export default function Crud() {
                 setCantidad(docSnap.data().Cantidad ?? "");
                 setDireccion(docSnap.data().Direccion ?? "");
             } else {
-                alert("A煤n no tienes ning煤n pedido registrado.");
+                alert("Aún no tienes ningún pedido registrado.");
                 setPedidoInfo(null);
             }
         } catch (error: any) {
@@ -94,11 +94,11 @@ export default function Crud() {
     const Update = async () => {
         const user = auth.currentUser;
         if (!user) {
-            alert("Debes iniciar sesi贸n para modificar tu pedido.");
+            alert("Debes iniciar sesión para modificar tu pedido.");
             return;
         }
         if (!plato.trim() || !cantidad.trim() || !direccion.trim()) {
-            alert("Completa el plato, cantidad y direcci贸n.");
+            alert("Completa el plato, cantidad y dirección.");
             return;
         }
         const datosActualizados = {
@@ -121,7 +121,7 @@ export default function Crud() {
     const Delete = async () => {
         const user = auth.currentUser;
         if (!user) {
-            alert("Debes iniciar sesi贸n para cancelar tu pedido.");
+            alert("Debes iniciar sesión para cancelar tu pedido.");
             return;
         }
         try {
@@ -140,7 +140,7 @@ export default function Crud() {
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
             <View style={styles.container}>
-                {/* Tarjeta Superior: Resumen del pedido */}
+                
                 <View style={styles.card}>
                     <Text style={styles.cardTitle}> Mi Pedido RapiPollo</Text>
                     {!pedidoInfo ? (
@@ -148,23 +148,23 @@ export default function Crud() {
                     ) : (
                         <View style={styles.pedidoCard}>
                             <Text style={styles.pedidoPlato}>{pedidoInfo?.Plato}</Text>
-                            <Text style={styles.pedidoDetalle}>Cantidad: {pedidoInfo?.Cantidad} unid.</Text>
+                            <Text style={styles.pedidoDetalle}>Cantidad: {pedidoInfo?.Cantidad} unidades.</Text>
                             <Text style={styles.pedidoDireccion}> Entrega en: {pedidoInfo?.Direccion}</Text>
                         </View>
                     )}
                 </View>
 
-                {/* Tarjeta Principal: Hacer o gestionar pedido */}
+               
                 <View style={styles.card}>
                     <Text style={styles.cardTitle}>Haz tu Pedido Delivery</Text>
                     <Text style={styles.helperText}>
-                        Tu pedido se vincula automáticamente con tu cuenta de RapiPollo.
+                        NO TE PIERDAS DE DISFRUTAR LOS DELICIOSOS POLLOS A LA BRASA DE RAPI POLLO
                     </Text>
 
                     <View style={styles.inputContainer}>
                         <Text style={styles.label}>¿Que deseas pedir?</Text>
                         <TextInput
-                            placeholder='Ej. 1/2 Pollo a la Brasa + Chaufa'
+                            placeholder='1/2 Pollo a la Brasa + Chaufa'
                             placeholderTextColor="#8D7B68"
                             style={styles.input}
                             onChangeText={(text) => setPlato(text)}
@@ -175,7 +175,7 @@ export default function Crud() {
                     <View style={styles.inputContainer}>
                         <Text style={styles.label}>Cantidad</Text>
                         <TextInput
-                            placeholder='Ej. 2'
+                            placeholder='2'
                             placeholderTextColor="#8D7B68"
                             maxLength={3}
                             style={styles.input}
@@ -188,7 +188,7 @@ export default function Crud() {
                     <View style={styles.inputContainer}>
                         <Text style={styles.label}>Dirección de entrega</Text>
                         <TextInput
-                            placeholder='Ej. Av. Próceres de la Independencia 123'
+                            placeholder='Av. Próceres de la Independencia 123'
                             placeholderTextColor="#8D7B68"
                             style={styles.input}
                             onChangeText={(text) => setDireccion(text)}

@@ -49,9 +49,9 @@ export default function Inicio() {
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.container}>
 
-        {/* Encabezado de bienvenida */}
+        {/* Nota numero 1 : Encabezado de bienvenida */}
         <View style={styles.header}>
-          <Text style={styles.titulo}>🍗 RapiPollo</Text>
+          <Text style={styles.titulo}>Bienvenido</Text>
           <Text style={styles.subtitulo}>
             El auténtico sabor a la brasa directo a tu casa
           </Text>

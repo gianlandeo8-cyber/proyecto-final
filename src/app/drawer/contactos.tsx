@@ -1,14 +1,14 @@
 import { FontAwesome } from '@expo/vector-icons';
 import { useState } from 'react';
 import {
-    Image,
-    Linking,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Image,
+  Linking,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 export default function Contactos() {
@@ -116,11 +116,7 @@ export default function Contactos() {
           <Text style={styles.infoTexto}>📧 pedidos@rapipollo.com</Text>
         </View>
 
-        <View style={styles.pieContainer}>
-          <Text style={styles.pie}>
-            © 2026 RapiPollo · Derechos reservados a Rojas Cordova Jefferson
-          </Text>
-        </View>
+        
       </View>
     </ScrollView>
   );
@@ -235,11 +231,7 @@ const styles = StyleSheet.create({
     color: '#5C4A38',
     marginBottom: 6,
   },
-  pieContainer: {
-    marginTop: 24,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
+  
   pie: {
     backgroundColor: '#3B2314',
     color: '#EADFCF',

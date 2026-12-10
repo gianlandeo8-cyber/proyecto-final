@@ -50,11 +50,7 @@ export default function Nosotros() {
           <Text style={styles.valor}>🤝 Atención cercana y familiar</Text>
         </View>
 
-        <View style={styles.footerContainer}>
-          <Text style={styles.pie}>
-            © 2026 RapiPollo · Derechos reservados a Rojas Cordova Jefferson
-          </Text>
-        </View>
+        
       </View>
     </ScrollView>
   );
@@ -141,11 +137,7 @@ const styles = StyleSheet.create({
     color: '#5C4A38',
     marginBottom: 6,
   },
-  footerContainer: {
-    marginTop: 24,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
+  
   pie: {
     backgroundColor: '#3B2314',
     color: '#EADFCF',

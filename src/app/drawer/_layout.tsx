@@ -1,22 +1,7 @@
-import { Redirect } from 'expo-router';
 import { Drawer } from 'expo-router/drawer';
-import { onAuthStateChanged } from 'firebase/auth';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-
-import { auth } from '../../firebase/firebase';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 export default function Layout() {
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
-
-  useEffect(() => onAuthStateChanged(auth, user => setSignedIn(!!user)), []);
-
-  if (signedIn === null) {
-    return <View style={styles.loading}><ActivityIndicator accessibilityLabel="Verificando sesión" color="#A72D19" /></View>;
-  }
-
-  if (!signedIn) return <Redirect href="/login" />;
-
   return (
     <Drawer
       screenOptions={{
@@ -25,17 +10,67 @@ export default function Layout() {
         headerTitleStyle: { fontWeight: 'bold' },
         drawerActiveTintColor: '#A72D19',
         drawerActiveBackgroundColor: '#FBECDD',
+        headerTitle: () => (
+          <View style={styles.headerContainer}>
+            <Image
+              source={require('../../../assets/images/logoPollo.png')}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+            <Text style={styles.headerText}>RapiPollo</Text>
+          </View>
+        ),
       }}
     >
-      <Drawer.Screen name="splash" options={{ headerShown: false, drawerItemStyle: { display: 'none' } }} />
-      <Drawer.Screen name="inicio" options={{ drawerLabel: 'Inicio', title: 'Inicio' }} />
-      <Drawer.Screen name="crud" options={{ drawerLabel: 'Carta', title: 'Rapipollo' }} />
-      <Drawer.Screen name="nosotros" options={{ drawerLabel: 'Nosotros', title: 'Nosotros' }} />
-      <Drawer.Screen name="contactos" options={{ drawerLabel: 'Contactos', title: 'Contactos' }} />
+      <Drawer.Screen
+        name="splash"
+        options={{
+          headerShown: false,
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="inicio"
+        options={{
+          drawerLabel: 'Inicio',
+        }}
+      />
+      <Drawer.Screen
+        name="crud"
+        options={{
+          drawerLabel: 'Mis Pedidos',
+        }}
+      />
+      <Drawer.Screen
+        name="nosotros"
+        options={{
+          drawerLabel: 'Nosotros',
+        }}
+      />
+      <Drawer.Screen
+        name="contactos"
+        options={{
+          drawerLabel: 'Contactos',
+        }}
+      />
     </Drawer>
   );
 }
 
 const styles = StyleSheet.create({
-  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF6E9' },
+  headerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  logo: {
+    width: 50,
+    height: 50,
+    borderRadius: 16,
+    marginRight: 10,
+  },
+  headerText: {
+    color: '#FFF6E9',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
 });
